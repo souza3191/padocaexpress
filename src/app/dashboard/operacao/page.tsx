@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { MoreHorizontal, UserPlus, ExternalLink, KeyRound, Trash2 } from 'lucide-react';
+import { MoreHorizontal, UserPlus, ExternalLink, KeyRound, Trash2, Tablet } from 'lucide-react';
 import Link from 'next/link';
 
 const operators = [
@@ -25,15 +25,23 @@ export default function OperationManagementPage() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Gestão da Operação</h2>
           <p className="text-muted-foreground">
-            Gerencie os usuários do painel de operação e acesse a visão ao vivo.
+            Gerencie os usuários do painel de operação e acesse as visões de produção.
           </p>
         </div>
-        <Button asChild>
-          <Link href="/operacao/painel" target="_blank">
-            <ExternalLink className="mr-2 h-4 w-4" />
-            Painel ao Vivo
-          </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+            <Button asChild variant="outline">
+              <Link href="/totem" target="_blank">
+                <Tablet className="mr-2 h-4 w-4" />
+                Modo Totem
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href="/operacao/painel" target="_blank">
+                <ExternalLink className="mr-2 h-4 w-4" />
+                Painel ao Vivo
+              </Link>
+            </Button>
+        </div>
       </div>
 
       <Card>
