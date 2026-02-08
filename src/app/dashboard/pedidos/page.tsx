@@ -73,7 +73,7 @@ export default function OrdersPage() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {orders.emPreparo.map(order => (
                     <OrderCard key={order.id} order={order} actionButton={
-                        <Button className="w-full font-bold bg-blue-600 hover:bg-blue-700">
+                        <Button variant="secondary" className="w-full font-bold">
                             <PackageCheck className="mr-2 h-4 w-4" /> Marcar como Pronto
                         </Button>
                     }/>
@@ -84,7 +84,7 @@ export default function OrdersPage() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {orders.prontos.map(order => (
                     <OrderCard key={order.id} order={order} actionButton={
-                        <Button className="w-full font-bold bg-green-600 hover:bg-green-700">
+                        <Button className="w-full font-bold">
                             <CheckCircle className="mr-2 h-4 w-4" /> Entregar Pedido
                         </Button>
                     } />
