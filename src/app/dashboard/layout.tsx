@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.href}>
-                <Link href={item.href} legacyBehavior passHref>
+                <Link href={item.href}>
                   <SidebarMenuButton
                     isActive={pathname === item.href}
                     tooltip={{ children: item.label }}
@@ -69,7 +69,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-           <Link href="/pao-de-forno" legacyBehavior passHref>
+           <Link href="/pao-de-forno">
                 <SidebarMenuButton tooltip={{children: "Ver minha loja"}}>
                     <ExternalLink />
                     <span>Ver minha loja</span>
