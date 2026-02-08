@@ -9,6 +9,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-image');
+  const customerImage = PlaceHolderImages.find((img) => img.id === 'customer-ordering');
 
   const features = [
     {
@@ -117,15 +118,16 @@ export default function Home() {
                   <Link href="/padaria-exemplo">Ver Exemplo de Loja</Link>
               </Button>
             </div>
-            <div>
-              <Image
-                src="https://picsum.photos/seed/107/600/700"
-                alt="Cliente feliz usando o celular para agendar pedido"
-                data-ai-hint="cliente celular"
-                width={600}
-                height={700}
-                className="rounded-xl shadow-2xl"
-              />
+            <div className="relative aspect-[6/7] w-full max-w-[600px] mx-auto">
+              {customerImage && (
+                <Image
+                  src={customerImage.imageUrl}
+                  alt={customerImage.description}
+                  data-ai-hint={customerImage.imageHint}
+                  fill
+                  className="rounded-xl shadow-2xl object-cover"
+                />
+              )}
             </div>
           </div>
         </section>

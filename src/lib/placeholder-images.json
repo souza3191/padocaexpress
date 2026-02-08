@@ -32,9 +32,9 @@
     },
     {
       "id": "hero-image",
-      "description": "Imagem de uma vitrine de padaria",
-      "imageUrl": "https://picsum.photos/seed/106/1200/800",
-      "imageHint": "vitrine padaria"
+      "description": "Fachada de uma padaria charmosa com pães na vitrine",
+      "imageUrl": "https://images.unsplash.com/photo-1578551680196-3687e2246a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYWtlcnklMjBzdG9yZXxlbnwwfHx8fDE3NzA1NjQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bakery storefront"
     },
     {
       "id": "pao-queijo",
@@ -47,6 +47,12 @@
       "description": "Copo de suco de laranja natural",
       "imageUrl": "https://images.unsplash.com/photo-1618450684024-55f2d7b7740a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdWNvJTIwbGFyYW5qYXxlbnwwfHx8fDE3NzA1NTU2Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "suco laranja"
+    },
+    {
+      "id": "customer-ordering",
+      "description": "Cliente feliz usando o celular para agendar pedido em uma padaria",
+      "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBvcmRlcmluZyUyMGZvb2QlMjBvbiUyMHBob25lfGVufDB8fHx8MTc3MDU2NDYyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "customer phone"
     }
   ]
 }
