@@ -9,7 +9,8 @@ import {
   ChevronDown,
   LogOut,
   ExternalLink,
-  Users
+  Users,
+  ClipboardList
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -41,6 +42,7 @@ const navItems = [
   { href: '/dashboard/pedidos', icon: ShoppingBasket, label: 'Pedidos' },
   { href: '/dashboard/produtos', icon: Package, label: 'Produtos' },
   { href: '/dashboard/clientes', icon: Users, label: 'Clientes' },
+  { href: '/dashboard/operacao', icon: ClipboardList, label: 'Operação' },
   { href: '/dashboard/configuracoes', icon: Settings, label: 'Configurações' },
 ];
 
