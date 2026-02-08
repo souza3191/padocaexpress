@@ -3,8 +3,8 @@
     {
       "id": "pao-frances",
       "description": "Cesta de pães franceses crocantes",
-      "imageUrl": "https://images.unsplash.com/photo-1757332914512-ffaf5b521ba8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYW8lMjBmcmFuY2VzfGVufDB8fHx8MTc3MDU1NTYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pao frances"
+      "imageUrl": "https://images.unsplash.com/photo-1549931276-8853d4205510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVuY2glMjBicmVhZHxlbnwwfHx8fDE3NzA2Mjg0MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "french bread"
     },
     {
       "id": "croissant",
@@ -21,20 +21,20 @@
     {
       "id": "pao-doce",
       "description": "Pão doce com cobertura de coco",
-      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1621204899535-4313399583c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzd2VldCUyMGJyZWFkfGVufDB8fHx8MTc3MDYyODQ5NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pao doce"
     },
     {
-      "id": "logo-padaria",
-      "description": "Logo de uma padaria genérica",
-      "imageUrl": "https://picsum.photos/seed/105/200/200",
+      "id": "logo-pao-forno",
+      "description": "Logo da padaria Pão de Forno",
+      "imageUrl": "https://picsum.photos/seed/206/200/200",
       "imageHint": "logo padaria"
     },
     {
       "id": "hero-image",
       "description": "Vitrine de pães artesanais variados",
-      "imageUrl": "https://images.unsplash.com/photo-1579584394624-91b365457f53?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      "imageHint": "artisan bread"
+      "imageUrl": "https://images.unsplash.com/photo-1578551680196-3687e2246a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYWtlcnklMjBzdG9yZXxlbnwwfHx8fDE3NzA1NjQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bakery storefront"
     },
     {
       "id": "pao-queijo",
@@ -53,6 +53,36 @@
       "description": "Cliente feliz usando o celular para agendar pedido em uma padaria",
       "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBvcmRlcmluZyUyMGZvb2QlMjBvbiUyMHBob25lfGVufDB8fHx8MTc3MDU2NDYyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "customer phone"
+    },
+    {
+      "id": "pao-italiano",
+      "description": "Pão italiano rústico",
+      "imageUrl": "https://images.unsplash.com/photo-1589369319989-12a43a05c3d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpdGFsaWFuJTIwYnJlYWR8ZW58MHx8fHwxNzcwNjI4NTU5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pao italiano"
+    },
+    {
+      "id": "focaccia",
+      "description": "Focaccia com alecrim",
+      "imageUrl": "https://images.unsplash.com/photo-1628218950808-98de50a6c231?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb2NhY2NpYXxlbnwwfHx8fDE3NzA2Mjg1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "focaccia"
+    },
+    {
+      "id": "sanduiche-natural",
+      "description": "Sanduíche natural saudável",
+      "imageUrl": "https://images.unsplash.com/photo-1528738432923-385011702773?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwc2FuZHdpY2h8ZW58MHx8fHwxNzcwNjI4NjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sanduiche natural"
+    },
+    {
+      "id": "bolo-fuba",
+      "description": "Bolo de fubá com goiabada",
+      "imageUrl": "https://images.unsplash.com/photo-1639739487143-69e062e73432?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JuJTIwY2FrZXxlbnwwfHx8fDE3NzA2Mjg2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bolo fuba"
+    },
+    {
+      "id": "sonho-creme",
+      "description": "Sonho recheado com creme",
+      "imageUrl": "https://images.unsplash.com/photo-1624483129037-56339a6ac3e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjcmVhbSUyMGRvbnV0fGVufDB8fHx8fDE3NzA2Mjg2NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sonho creme"
     }
   ]
 }

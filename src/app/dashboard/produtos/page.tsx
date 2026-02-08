@@ -22,11 +22,12 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 
 const products = [
-  { id: 'prod_01', name: 'Pão Francês', price: 'R$ 1,50', status: 'Disponível', imageId: 'pao-frances' },
-  { id: 'prod_02', name: 'Croissant', price: 'R$ 8,00', status: 'Disponível', imageId: 'croissant' },
-  { id: 'prod_03', name: 'Café Expresso', price: 'R$ 6,00', status: 'Disponível', imageId: 'cafe-expresso' },
-  { id: 'prod_04', name: 'Pão de Queijo (unid.)', price: 'R$ 3,50', status: 'Esgotado', imageId: 'pao-queijo' },
-  { id: 'prod_05', name: 'Pão Doce', price: 'R$ 5,00', status: 'Disponível', imageId: 'pao-doce' },
+    { id: 'prod_01', name: 'Pão Italiano', price: 'R$ 12,00', status: 'Disponível', imageId: 'pao-italiano' },
+    { id: 'prod_02', name: 'Focaccia', price: 'R$ 15,00', status: 'Disponível', imageId: 'focaccia' },
+    { id: 'prod_03', name: 'Sanduíche Natural', price: 'R$ 10,00', status: 'Disponível', imageId: 'sanduiche-natural' },
+    { id: 'prod_04', name: 'Bolo de Fubá', price: 'R$ 8,50', status: 'Esgotado', imageId: 'bolo-fuba' },
+    { id: 'prod_05', name: 'Sonho de Creme', price: 'R$ 7,00', status: 'Disponível', imageId: 'sonho-creme' },
+    { id: 'prod_06', name: 'Café Coado', price: 'R$ 5,00', status: 'Disponível', imageId: 'cafe-expresso' },
 ];
 
 export default function ProductsPage() {

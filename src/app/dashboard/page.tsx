@@ -4,12 +4,12 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts"
 
 const chartData = [
-  { time: "06:00", orders: 5 },
-  { time: "07:00", orders: 18 },
-  { time: "08:00", orders: 25 },
-  { time: "09:00", orders: 15 },
-  { time: "10:00", orders: 8 },
-  { time: "11:00", orders: 12 },
+  { time: "06:00", orders: 8 },
+  { time: "07:00", orders: 15 },
+  { time: "08:00", orders: 29 },
+  { time: "09:00", orders: 22 },
+  { time: "10:00", orders: 13 },
+  { time: "11:00", orders: 18 },
 ];
 
 const chartConfig = {
@@ -32,8 +32,8 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">R$ 1.250,50</div>
-            <p className="text-xs text-muted-foreground">+20.1% em relação a ontem</p>
+            <div className="text-2xl font-bold">R$ 850,00</div>
+            <p className="text-xs text-muted-foreground">+15.5% em relação a ontem</p>
           </CardContent>
         </Card>
         <Card>
@@ -42,18 +42,18 @@ export default function DashboardPage() {
             <ShoppingCart className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+45</div>
-            <p className="text-xs text-muted-foreground">22 para a próxima hora</p>
+            <div className="text-2xl font-bold">+32</div>
+            <p className="text-xs text-muted-foreground">10 para a próxima hora</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Itens mais vendidos</CardTitle>
+            <CardTitle className="text-sm font-medium">Item mais vendido</CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">Pão Francês</div>
-            <p className="text-xs text-muted-foreground">150 unidades hoje</p>
+            <div className="text-2xl font-bold">Pão Italiano</div>
+            <p className="text-xs text-muted-foreground">70 unidades hoje</p>
           </CardContent>
         </Card>
         <Card>
@@ -62,7 +62,7 @@ export default function DashboardPage() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+12</div>
+            <div className="text-2xl font-bold">+8</div>
             <p className="text-xs text-muted-foreground">na última semana</p>
           </CardContent>
         </Card>

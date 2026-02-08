@@ -20,15 +20,15 @@ export default function BakerySignUp() {
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="bakery-name">Nome da Padaria</Label>
-              <Input id="bakery-name" placeholder="Padaria do Zé" required />
+              <Input id="bakery-name" placeholder="Pão de Forno" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="owner-name">Seu Nome</Label>
-              <Input id="owner-name" placeholder="José da Silva" required />
+              <Input id="owner-name" placeholder="Ana Cláudia" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="ze@padaria.com" required />
+              <Input id="email" type="email" placeholder="contato@paodeforno.com" required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Senha</Label>

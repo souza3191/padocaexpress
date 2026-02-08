@@ -69,7 +69,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
-           <Link href="/padaria-exemplo" legacyBehavior passHref>
+           <Link href="/pao-de-forno" legacyBehavior passHref>
                 <SidebarMenuButton tooltip={{children: "Ver minha loja"}}>
                     <ExternalLink />
                     <span>Ver minha loja</span>
@@ -87,11 +87,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-auto justify-start gap-2 px-2">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://picsum.photos/seed/110/100/100" alt="Avatar do usuário" />
-                  <AvatarFallback>PZ</AvatarFallback>
+                  <AvatarImage src="https://picsum.photos/seed/111/100/100" alt="Avatar do usuário" />
+                  <AvatarFallback>PF</AvatarFallback>
                 </Avatar>
                 <div className="hidden sm:flex sm:flex-col sm:items-start">
-                    <span className="text-sm font-medium">Padaria do Zé</span>
+                    <span className="text-sm font-medium">Pão de Forno</span>
                     <span className="text-xs text-muted-foreground">Plano Básico</span>
                 </div>
                 <ChevronDown className="h-4 w-4 ml-2 hidden sm:block" />
@@ -104,9 +104,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <Settings className="mr-2 h-4 w-4" />
                 <span>Configurações</span>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <ExternalLink className="mr-2 h-4 w-4" />
-                <span>Ver minha loja</span>
+              <DropdownMenuItem asChild>
+                <Link href="/pao-de-forno">
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  <span>Ver minha loja</span>
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="text-destructive focus:text-destructive-foreground focus:bg-destructive">

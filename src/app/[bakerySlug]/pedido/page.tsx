@@ -9,16 +9,16 @@ import TimeSlotPicker from '@/components/time-slot-picker';
 
 const orderSummary = {
   items: [
-    { name: 'Pão Francês', quantity: 6, price: 1.50 },
-    { name: 'Croissant', quantity: 2, price: 8.00 },
+    { name: 'Pão Italiano', quantity: 1, price: 12.00 },
+    { name: 'Sonho de Creme', quantity: 3, price: 7.00 },
   ],
-  subtotal: 25.00,
+  subtotal: 33.00,
   tax: 0.00,
-  total: 25.00,
+  total: 33.00,
 };
 
 export default function CheckoutPage({ params }: { params: { bakerySlug: string } }) {
-  const orderId = 'AB12CD';
+  const orderId = 'PF-3C4D';
   return (
     <div className="min-h-screen bg-muted/40">
       <div className="container mx-auto p-4 md:p-8">
@@ -43,7 +43,7 @@ export default function CheckoutPage({ params }: { params: { bakerySlug: string 
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Nome</Label>
-                  <Input id="name" placeholder="Seu nome completo" />
+                  <Input id="name" placeholder="Seu nome completo" defaultValue="Marcos Alves" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Celular</Label>

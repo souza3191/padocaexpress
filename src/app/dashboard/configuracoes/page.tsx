@@ -2,10 +2,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Link, Palette, Clock, Upload, Users, Copy } from 'lucide-react';
+import { Link as LinkIcon, Palette, Clock, Upload, Users, Copy } from 'lucide-react';
+import Link from 'next/link';
 
 export default function SettingsPage() {
-  const storeLink = "paonahora.app/padaria-do-ze";
+  const storeLink = "paonahora.app/pao-de-forno";
 
   return (
     <div className="flex-1 space-y-8 p-4 md:p-8">
@@ -79,7 +80,7 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-            <Link className="w-8 h-8 text-accent" />
+            <LinkIcon className="w-8 h-8 text-accent" />
             <div>
               <CardTitle>Link da sua Loja</CardTitle>
               <CardDescription>Compartilhe com seus clientes.</CardDescription>
@@ -94,9 +95,9 @@ export default function SettingsPage() {
               </Button>
             </div>
             <Button asChild variant="outline" className="w-full">
-              <a href={`//${storeLink}`} target="_blank" rel="noopener noreferrer">
+              <Link href={`//${storeLink}`} target="_blank" rel="noopener noreferrer">
                 Visitar minha loja
-              </a>
+              </Link>
             </Button>
           </CardContent>
         </Card>

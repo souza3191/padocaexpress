@@ -6,14 +6,14 @@ import { Bell, UtensilsCrossed, CheckCircle, PackageCheck } from 'lucide-react';
 
 const orders = {
   proximos: [
-    { id: 'PD-8A2B', time: '08:00', name: 'Ana Souza', items: ['6x Pão Francês', '200g Queijo Mussarela'], total: 'R$ 22,50' },
-    { id: 'PD-9C4D', time: '08:15', name: 'Carlos Lima', items: ['4x Croissant', '2x Suco de Laranja'], total: 'R$ 38,00' },
+    { id: 'PF-1A2B', time: '09:00', name: 'Juliana Paes', items: ['2x Focaccia', '1x Café Coado'], total: 'R$ 35,00' },
+    { id: 'PF-3C4D', time: '09:15', name: 'Marcos Alves', items: ['1x Pão Italiano', '3x Sonho de Creme'], total: 'R$ 33,00' },
   ],
   emPreparo: [
-    { id: 'PD-7E6F', time: '07:45', name: 'Mariana Costa', items: ['12x Pão de Queijo'], total: 'R$ 18,00' },
+    { id: 'PF-5E6F', time: '08:45', name: 'Beatriz Martins', items: ['2x Sanduíche Natural'], total: 'R$ 20,00' },
   ],
   prontos: [
-    { id: 'PD-6G8H', time: '07:30', name: 'Rafael Santos', items: ['2x Pão Doce', '1x Café Expresso'], total: 'R$ 15,00' },
+    { id: 'PF-7G8H', time: '08:30', name: 'Leonardo Faria', items: ['1x Bolo de Fubá'], total: 'R$ 8,50' },
   ]
 };
 

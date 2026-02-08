@@ -8,16 +8,16 @@ import { ProductCard } from '@/components/product-card';
 import { Logo } from '@/components/logo';
 
 const bakeryData = {
-  name: "Padaria Exemplo",
-  slug: "padaria-exemplo",
-  logo: PlaceHolderImages.find(p => p.id === 'logo-padaria'),
+  name: "Pão de Forno",
+  slug: "pao-de-forno",
+  logo: PlaceHolderImages.find(p => p.id === 'logo-pao-forno'),
   products: [
-    { id: 'prod_01', name: 'Pão Francês', price: '1.50', description: 'Crocante por fora, macio por dentro.', imageId: 'pao-frances', available: true },
-    { id: 'prod_02', name: 'Croissant', price: '8.00', description: 'Massa folhada amanteigada.', imageId: 'croissant', available: true },
-    { id: 'prod_03', name: 'Café Expresso', price: '6.00', description: 'Intenso e aromático.', imageId: 'cafe-expresso', available: true },
-    { id: 'prod_04', name: 'Pão de Queijo', price: '3.50', description: 'Quentinho e irresistível.', imageId: 'pao-queijo', available: false },
-    { id: 'prod_05', name: 'Pão Doce', price: '5.00', description: 'Com creme e coco ralado.', imageId: 'pao-doce', available: true },
-    { id: 'prod_06', name: 'Suco de Laranja', price: '9.00', description: 'Natural, feito na hora.', imageId: 'suco-laranja', available: true },
+    { id: 'prod_01', name: 'Pão Italiano', price: '12.00', description: 'Casca rústica e miolo macio.', imageId: 'pao-italiano', available: true },
+    { id: 'prod_02', name: 'Focaccia', price: '15.00', description: 'Com alecrim e sal grosso.', imageId: 'focaccia', available: true },
+    { id: 'prod_03', name: 'Sanduíche Natural', price: '10.00', description: 'Frango com cenoura e maionese.', imageId: 'sanduiche-natural', available: true },
+    { id: 'prod_04', name: 'Bolo de Fubá', price: '8.50', description: 'Com goiabada cremosa.', imageId: 'bolo-fuba', available: false },
+    { id: 'prod_05', name: 'Sonho de Creme', price: '7.00', description: 'Fofinho e recheado.', imageId: 'sonho-creme', available: true },
+    { id: 'prod_06', name: 'Café Coado', price: '5.00', description: 'Saboroso e na medida certa.', imageId: 'cafe-expresso', available: true },
   ]
 };
 
@@ -60,7 +60,7 @@ export default function BakeryPage({ params }: { params: { bakerySlug: string } 
           <Button asChild size="lg" className="w-full md:w-auto md:float-right font-bold text-lg shadow-lg">
             <Link href={`/${slug}/pedido`}>
               <ShoppingCart className="mr-2 h-5 w-5" />
-              Ver carrinho (3 itens)
+              Ver carrinho (2 itens)
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>

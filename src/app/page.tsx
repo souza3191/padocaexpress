@@ -115,7 +115,7 @@ export default function Home() {
                 ))}
               </ul>
               <Button asChild size="lg" className="font-bold">
-                  <Link href="/padaria-exemplo">Ver Exemplo de Loja</Link>
+                  <Link href="/pao-de-forno">Ver Exemplo de Loja</Link>
               </Button>
             </div>
             <div className="relative aspect-[6/7] w-full max-w-[600px] mx-auto">

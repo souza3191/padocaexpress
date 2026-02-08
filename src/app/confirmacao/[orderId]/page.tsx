@@ -28,7 +28,7 @@ export default function OrderConfirmationPage({ params }: { params: { orderId: s
             <CheckCircle className="h-12 w-12 text-green-600" />
           </div>
           <CardTitle className="text-2xl font-bold mt-4">Pedido Confirmado!</CardTitle>
-          <CardDescription>Seu pão quentinho está garantido.</CardDescription>
+          <CardDescription>Seu pedido quentinho está garantido.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-2 rounded-lg border border-dashed border-border p-4">
@@ -42,7 +42,7 @@ export default function OrderConfirmationPage({ params }: { params: { orderId: s
             Apresente este código ou o QR code no balcão da padaria para retirar seu pedido no horário agendado.
           </p>
           <Button asChild className="w-full font-bold">
-            <Link href="/padaria-exemplo">Voltar para a padaria</Link>
+            <Link href="/pao-de-forno">Voltar para a padaria</Link>
           </Button>
         </CardContent>
       </Card>
