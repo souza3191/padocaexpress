@@ -85,7 +85,7 @@ export default function CheckoutPage({ params }: { params: { bakerySlug: string 
                   </div>
                 </div>
                 <Button asChild size="lg" className="w-full font-bold">
-                  <Link href={`/confirmacao/${orderId}`}>
+                  <Link href={`/${params.bakerySlug}/confirmacao/${orderId}`}>
                     <CreditCard className="mr-2 h-5 w-5" />
                     Pagar com PIX
                   </Link>
