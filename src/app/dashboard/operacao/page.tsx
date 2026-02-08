@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { MoreHorizontal, UserPlus, ExternalLink, KeyRound, Trash2, Tablet } from 'lucide-react';
+import { MoreHorizontal, UserPlus, ExternalLink, KeyRound, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 
 const operators = [
@@ -29,12 +29,6 @@ export default function OperationManagementPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-            <Button asChild variant="outline">
-              <Link href="/totem" target="_blank">
-                <Tablet className="mr-2 h-4 w-4" />
-                Modo Totem
-              </Link>
-            </Button>
             <Button asChild>
               <Link href="/operacao/painel" target="_blank">
                 <ExternalLink className="mr-2 h-4 w-4" />

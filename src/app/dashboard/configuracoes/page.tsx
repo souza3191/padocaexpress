@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Link as LinkIcon, Palette, Clock, Upload, Users, Copy } from 'lucide-react';
+import { Link as LinkIcon, Palette, Clock, Upload, Users, Copy, Tablet } from 'lucide-react';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -19,7 +19,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 md:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center gap-4 space-y-0">
             <Palette className="w-8 h-8 text-accent" />
@@ -97,6 +97,24 @@ export default function SettingsPage() {
             <Button asChild variant="outline" className="w-full">
               <Link href={`//${storeLink}`} target="_blank" rel="noopener noreferrer">
                 Visitar minha loja
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+        
+        <Card>
+          <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+            <Tablet className="w-8 h-8 text-accent" />
+            <div>
+              <CardTitle>Modo Totem</CardTitle>
+              <CardDescription>Página para cadastro de clientes no seu estabelecimento.</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+             <p className="text-sm text-muted-foreground">Use esta página em um tablet na sua loja para que novos clientes possam se cadastrar facilmente.</p>
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/totem" target="_blank" rel="noopener noreferrer">
+                Acessar Modo Totem
               </Link>
             </Button>
           </CardContent>
