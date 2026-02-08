@@ -20,7 +20,7 @@ export default function Login() {
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="contato@paodeforno.com" required />
+              <Input id="email" type="email" placeholder="contato@paodeforno.com" required defaultValue="contato@paodeforno.com" />
             </div>
             <div className="space-y-2">
               <div className="flex items-center">
@@ -29,7 +29,7 @@ export default function Login() {
                   Esqueceu sua senha?
                 </Link>
               </div>
-              <Input id="password" type="password" required />
+              <Input id="password" type="password" required defaultValue="paodeforno" />
             </div>
             <Button asChild className="w-full font-bold">
               <Link href="/dashboard">Entrar</Link>
