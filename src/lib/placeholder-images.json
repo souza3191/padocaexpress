@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "pao-frances",
+      "description": "Cesta de pães franceses crocantes",
+      "imageUrl": "https://images.unsplash.com/photo-1757332914512-ffaf5b521ba8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYW8lMjBmcmFuY2VzfGVufDB8fHx8MTc3MDU1NTYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pao frances"
+    },
+    {
+      "id": "croissant",
+      "description": "Croissants folhados e amanteigados",
+      "imageUrl": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjcm9pc3NhbnR8ZW58MHx8fHwxNzcwNTU0NjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "croissant"
+    },
+    {
+      "id": "cafe-expresso",
+      "description": "Xícara de café expresso quente",
+      "imageUrl": "https://images.unsplash.com/photo-1695694381063-d324092fb4a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWZlJTIweGljYXJhfGVufDB8fHx8MTc3MDU1NTYyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cafe xicara"
+    },
+    {
+      "id": "pao-doce",
+      "description": "Pão doce com cobertura de coco",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "pao doce"
+    },
+    {
+      "id": "logo-padaria",
+      "description": "Logo de uma padaria genérica",
+      "imageUrl": "https://picsum.photos/seed/105/200/200",
+      "imageHint": "logo padaria"
+    },
+    {
+      "id": "hero-image",
+      "description": "Imagem de uma vitrine de padaria",
+      "imageUrl": "https://picsum.photos/seed/106/1200/800",
+      "imageHint": "vitrine padaria"
+    },
+    {
+      "id": "pao-queijo",
+      "description": "Porção de pães de queijo",
+      "imageUrl": "https://images.unsplash.com/photo-1669908978664-485e69bc26cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYW8lMjBxdWVpam98ZW58MHx8fHwxNzcwNTU1NjI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pao queijo"
+    },
+    {
+      "id": "suco-laranja",
+      "description": "Copo de suco de laranja natural",
+      "imageUrl": "https://images.unsplash.com/photo-1618450684024-55f2d7b7740a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdWNvJTIwbGFyYW5qYXxlbnwwfHx8fDE3NzA1NTU2Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "suco laranja"
+    }
+  ]
 }

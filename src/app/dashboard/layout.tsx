@@ -1,0 +1,123 @@
+"use client";
+
+import Link from 'next/link';
+import {
+  LayoutGrid,
+  Package,
+  Settings,
+  ShoppingBasket,
+  ChevronDown,
+  LogOut,
+  ExternalLink
+} from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarProvider,
+  SidebarTrigger,
+  SidebarFooter,
+} from '@/components/ui/sidebar';
+import { usePathname } from 'next/navigation';
+import { Logo } from '@/components/logo';
+
+const navItems = [
+  { href: '/dashboard', icon: LayoutGrid, label: 'Visão Geral' },
+  { href: '/dashboard/pedidos', icon: ShoppingBasket, label: 'Pedidos' },
+  { href: '/dashboard/produtos', icon: Package, label: 'Produtos' },
+  { href: '/dashboard/configuracoes', icon: Settings, label: 'Configurações' },
+];
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarHeader className="border-b border-sidebar-border">
+            <Logo />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            {navItems.map((item) => (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href} legacyBehavior passHref>
+                  <SidebarMenuButton
+                    isActive={pathname === item.href}
+                    tooltip={{ children: item.label }}
+                  >
+                    <item.icon />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarContent>
+        <SidebarFooter>
+           <Link href="/padaria-exemplo" legacyBehavior passHref>
+                <SidebarMenuButton tooltip={{children: "Ver minha loja"}}>
+                    <ExternalLink />
+                    <span>Ver minha loja</span>
+                </SidebarMenuButton>
+            </Link>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
+          <SidebarTrigger className="flex md:hidden" />
+          <div className="flex-1">
+             {/* Can add breadcrumbs or page title here */}
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="relative h-10 w-auto justify-start gap-2 px-2">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src="https://picsum.photos/seed/110/100/100" alt="Avatar do usuário" />
+                  <AvatarFallback>PZ</AvatarFallback>
+                </Avatar>
+                <div className="hidden sm:flex sm:flex-col sm:items-start">
+                    <span className="text-sm font-medium">Padaria do Zé</span>
+                    <span className="text-xs text-muted-foreground">Plano Básico</span>
+                </div>
+                <ChevronDown className="h-4 w-4 ml-2 hidden sm:block" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Configurações</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <ExternalLink className="mr-2 h-4 w-4" />
+                <span>Ver minha loja</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Sair</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </header>
+        <main>{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
