@@ -33,8 +33,8 @@
     {
       "id": "hero-image",
       "description": "Fachada de uma padaria charmosa com pães na vitrine",
-      "imageUrl": "https://images.unsplash.com/photo-1578551680196-3687e2246a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYWtlcnklMjBzdG9yZXxlbnwwfHx8fDE3NzA1NjQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "bakery storefront"
+      "imageUrl": "https://images.unsplash.com/photo-1534958537619-38c6d48b53f6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "bread display"
     },
     {
       "id": "pao-queijo",
