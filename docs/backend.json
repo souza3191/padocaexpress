@@ -1,0 +1,408 @@
+{
+  "entities": {
+    "Bakery": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Bakery",
+      "type": "object",
+      "description": "Represents a bakery registered on the Padoca Express platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Bakery entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the bakery."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the bakery."
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "The contact email address of the bakery.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The phone number of the bakery."
+        },
+        "address": {
+          "type": "string",
+          "description": "The address of the bakery."
+        },
+        "operatingHours": {
+          "type": "string",
+          "description": "The operating hours of the bakery (e.g., '07:00-19:00')."
+        },
+        "customUrl": {
+          "type": "string",
+          "description": "The unique URL for the bakery (e.g., padocaexpress.com/padaria-do-joaquim)."
+        },
+        "primaryColor": {
+          "type": "string",
+          "description": "The primary color of the bakery's branding (e.g., #D4A373)."
+        },
+        "secondaryColor": {
+          "type": "string",
+          "description": "The secondary color of the bakery's branding (e.g., #F5F5DC)."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL of the bakery's logo image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "contactEmail",
+        "phoneNumber",
+        "address",
+        "operatingHours",
+        "customUrl"
+      ]
+    },
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a product offered by a bakery.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Product entity."
+        },
+        "bakeryId": {
+          "type": "string",
+          "description": "Reference to Bakery. (Relationship: Bakery 1:N Product)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the product."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the product."
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the product."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the product's image.",
+          "format": "uri"
+        },
+        "isAvailable": {
+          "type": "boolean",
+          "description": "Indicates whether the product is currently available."
+        }
+      },
+      "required": [
+        "id",
+        "bakeryId",
+        "name",
+        "price",
+        "isAvailable"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents an order placed by a customer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Order entity."
+        },
+        "bakeryId": {
+          "type": "string",
+          "description": "Reference to Bakery. (Relationship: Bakery 1:N Order)"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Order)"
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "The date and time the order was placed.",
+          "format": "date-time"
+        },
+        "pickupSlotStart": {
+          "type": "string",
+          "description": "The start time of the pickup time slot (e.g., '08:00')."
+        },
+        "pickupSlotEnd": {
+          "type": "string",
+          "description": "The end time of the pickup time slot (e.g., '08:15')."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount of the order."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The payment method used (e.g., 'PIX')."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "The payment status of the order (e.g., 'PAID', 'PENDING')."
+        },
+        "orderStatus": {
+          "type": "string",
+          "description": "The status of the order (e.g., 'CONFIRMED', 'PREPARING', 'READY', 'DELIVERED')."
+        },
+        "pickupCode": {
+          "type": "string",
+          "description": "A code or QR code to present when picking up the order."
+        }
+      },
+      "required": [
+        "id",
+        "bakeryId",
+        "customerId",
+        "orderDate",
+        "pickupSlotStart",
+        "pickupSlotEnd",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "pickupCode"
+      ]
+    },
+    "OrderItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OrderItem",
+      "type": "object",
+      "description": "Represents an item within an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the OrderItem entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Reference to Product. (Relationship: Product 1:N OrderItem)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the product in the order."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "The price of one unit of the product at the time of the order."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "productId",
+        "quantity",
+        "unitPrice"
+      ]
+    },
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer of the Padoca Express platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Customer entity."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The customer's phone number (used for authentication)."
+        },
+        "name": {
+          "type": "string",
+          "description": "The customer's name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The customer's email address.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "phoneNumber",
+        "name"
+      ]
+    },
+    "TimeSlot": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TimeSlot",
+      "type": "object",
+      "description": "Represents an available time slot for order pickup at a bakery.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TimeSlot entity."
+        },
+        "bakeryId": {
+          "type": "string",
+          "description": "Reference to Bakery. (Relationship: Bakery 1:N TimeSlot)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The start time of the time slot (e.g., '08:00')."
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The end time of the time slot (e.g., '08:15')."
+        },
+        "capacity": {
+          "type": "number",
+          "description": "The maximum number of orders that can be placed for this time slot."
+        },
+        "availableSpots": {
+          "type": "number",
+          "description": "The number of available spots for order pickup."
+        }
+      },
+      "required": [
+        "id",
+        "bakeryId",
+        "startTime",
+        "endTime",
+        "capacity"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/bakeries/{bakeryId}",
+        "definition": {
+          "entityName": "Bakery",
+          "schema": {
+            "$ref": "#/backend/entities/Bakery"
+          },
+          "description": "Stores bakery information. This is the root document for a bakery's data.",
+          "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bakeries/{bakeryId}/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores product information for a specific bakery. Includes 'bakeryId' for authorization independence.",
+          "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            },
+            {
+              "name": "productId",
+              "description": "The unique identifier for the product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bakeries/{bakeryId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores order information for a specific bakery. Includes denormalized 'customerId' and 'bakeryId' for authorization independence.",
+          "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bakeries/{bakeryId}/orders/{orderId}/orderItems/{orderItemId}",
+        "definition": {
+          "entityName": "OrderItem",
+          "schema": {
+            "$ref": "#/backend/entities/OrderItem"
+          },
+          "description": "Stores order item information for a specific order.",
+          "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            },
+            {
+              "name": "orderItemId",
+              "description": "The unique identifier for the order item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores customer information.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/bakeries/{bakeryId}/timeSlots/{timeSlotId}",
+        "definition": {
+          "entityName": "TimeSlot",
+          "schema": {
+            "$ref": "#/backend/entities/TimeSlot"
+          },
+          "description": "Stores available time slots for order pickup at a bakery.",
+          "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            },
+            {
+              "name": "timeSlotId",
+              "description": "The unique identifier for the time slot."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the \"PãoNaHora\" application, a platform connecting bakeries with customers for online ordering and scheduling pickups. The structure prioritizes authorization independence, security, and scalability, adhering to the core design principles outlined. This design avoids hierarchical authorization dependencies, ensuring secure list operations and clear ownership. \n\n**Authorization Independence and QAPs (Rules are not Filters):**\n\n*   **Bakeries:** Each bakery document stores all necessary information for its management. \n*   **Products:** Each product includes the `bakeryId`, enabling listing products specific to a bakery without requiring `get()` calls to the parent bakery document. Security rules can directly enforce that only the bakery with the matching `bakeryId` can modify the products.\n*   **Customers:** Customer data is stored under `/customers/{customerId}`. Orders store `customerId` to reference the customer who placed the order. \n*   **Orders:** Orders are stored under `/bakeries/{bakeryId}/orders/{orderId}`. Each order contains the `customerId` and all data to allow the bakery to manage the order without accessing the customer document, ensuring Authorization Independence.\n*   **TimeSlots:** TimeSlots are stored under `/bakeries/{bakeryId}/timeSlots/{timeSlotId}`. Each time slot contains information about its `capacity` and `availableSpots`, allowing to manage the time slots related to the bakery without requiring `get()` calls to the parent bakery document.\n\n**Structural Segregation:**\n\n*   Data with different access requirements is segregated. For instance, bakery-specific products are stored under `/bakeries/{bakeryId}/products/{productId}` rather than a single `/products` collection, enabling specific security rules for each bakery's products.\n\n**Access Modeling:**\n\n*   Private data for bakeries is managed using path-based ownership (`/bakeries/{bakeryId}`).\n*   Hierarchical paths are used for relationships like a bakery having many products (`/bakeries/{bakeryId}/products/{productId}`).\n\n**Denormalization:**\n\n*   The `Order` document denormalizes the `customerId` and `bakeryId`, allowing rules to validate customer and bakery relationships without additional reads. This is crucial for atomic operations and simplifies security rules.\n"
+  }
+}
