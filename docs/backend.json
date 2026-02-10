@@ -10,6 +10,10 @@
           "type": "string",
           "description": "Unique identifier for the Bakery entity."
         },
+        "ownerId": {
+          "type": "string",
+          "description": "The UID of the user who owns this bakery."
+        },
         "name": {
           "type": "string",
           "description": "The name of the bakery."
@@ -55,6 +59,7 @@
       },
       "required": [
         "id",
+        "ownerId",
         "name",
         "contactEmail",
         "phoneNumber",
@@ -406,3 +411,4 @@
     "reasoning": "The Firestore data structure is designed to support the \"PãoNaHora\" application, a platform connecting bakeries with customers for online ordering and scheduling pickups. The structure prioritizes authorization independence, security, and scalability, adhering to the core design principles outlined. This design avoids hierarchical authorization dependencies, ensuring secure list operations and clear ownership. \n\n**Authorization Independence and QAPs (Rules are not Filters):**\n\n*   **Bakeries:** Each bakery document stores all necessary information for its management. \n*   **Products:** Each product includes the `bakeryId`, enabling listing products specific to a bakery without requiring `get()` calls to the parent bakery document. Security rules can directly enforce that only the bakery with the matching `bakeryId` can modify the products.\n*   **Customers:** Customer data is stored under `/customers/{customerId}`. Orders store `customerId` to reference the customer who placed the order. \n*   **Orders:** Orders are stored under `/bakeries/{bakeryId}/orders/{orderId}`. Each order contains the `customerId` and all data to allow the bakery to manage the order without accessing the customer document, ensuring Authorization Independence.\n*   **TimeSlots:** TimeSlots are stored under `/bakeries/{bakeryId}/timeSlots/{timeSlotId}`. Each time slot contains information about its `capacity` and `availableSpots`, allowing to manage the time slots related to the bakery without requiring `get()` calls to the parent bakery document.\n\n**Structural Segregation:**\n\n*   Data with different access requirements is segregated. For instance, bakery-specific products are stored under `/bakeries/{bakeryId}/products/{productId}` rather than a single `/products` collection, enabling specific security rules for each bakery's products.\n\n**Access Modeling:**\n\n*   Private data for bakeries is managed using path-based ownership (`/bakeries/{bakeryId}`).\n*   Hierarchical paths are used for relationships like a bakery having many products (`/bakeries/{bakeryId}/products/{productId}`).\n\n**Denormalization:**\n\n*   The `Order` document denormalizes the `customerId` and `bakeryId`, allowing rules to validate customer and bakery relationships without additional reads. This is crucial for atomic operations and simplifies security rules.\n"
   }
 }
+    

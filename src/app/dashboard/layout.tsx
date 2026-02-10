@@ -1,42 +1,21 @@
 "use client";
 
 import Link from 'next/link';
+import { useRouter, usePathname } from 'next/navigation';
+import React, { useEffect } from 'react';
 import {
-  LayoutGrid,
-  Package,
-  Settings,
-  ShoppingBasket,
-  ChevronDown,
-  LogOut,
-  ExternalLink,
-  Users,
-  ClipboardList
+  LayoutGrid, Package, Settings, ShoppingBasket, ChevronDown, LogOut,
+  ExternalLink, Users, ClipboardList, LoaderCircle
 } from 'lucide-react';
+import { signOut } from 'firebase/auth';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarProvider,
-  SidebarTrigger,
-  SidebarFooter,
-} from '@/components/ui/sidebar';
-import { usePathname } from 'next/navigation';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarProvider, SidebarTrigger, SidebarFooter } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser, useAuth } from '@/firebase';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutGrid, label: 'Visão Geral' },
@@ -47,9 +26,39 @@ const navItems = [
   { href: '/dashboard/configuracoes', icon: Settings, label: 'Configurações' },
 ];
 
+function DashboardSpinner() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-background z-50">
+      <div className="flex flex-col items-center gap-4">
+        <Logo />
+        <LoaderCircle className="animate-spin h-8 w-8 text-primary" />
+        <p className="text-muted-foreground">Carregando painel...</p>
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const userAvatar = PlaceHolderImages.find(img => img.id === 'avatar-user-pao-forno');
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.replace('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push('/login');
+  };
+
+  if (isUserLoading || !user) {
+    return <DashboardSpinner />;
+  }
 
   return (
     <SidebarProvider>
@@ -94,11 +103,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Button variant="ghost" className="relative h-10 w-auto justify-start gap-2 px-2">
                 <Avatar className="h-8 w-8">
                   <AvatarImage src={userAvatar?.imageUrl} alt={userAvatar?.description} />
-                  <AvatarFallback>PF</AvatarFallback>
+                  <AvatarFallback>PE</AvatarFallback>
                 </Avatar>
                 <div className="hidden sm:flex sm:flex-col sm:items-start">
-                    <span className="text-sm font-medium">Pão de Forno</span>
-                    <span className="text-xs text-muted-foreground">Plano Básico</span>
+                    <span className="text-sm font-medium">Padoca Express</span>
+                    <span className="text-xs text-muted-foreground">{user.email}</span>
                 </div>
                 <ChevronDown className="h-4 w-4 ml-2 hidden sm:block" />
               </Button>
@@ -117,7 +126,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
+              <DropdownMenuItem onClick={handleSignOut} className="text-destructive focus:text-destructive-foreground focus:bg-destructive">
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Sair</span>
               </DropdownMenuItem>
@@ -129,3 +138,5 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     </SidebarProvider>
   );
 }
+
+    
