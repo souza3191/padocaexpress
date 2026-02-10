@@ -3,30 +3,13 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { User, Camera, CheckCircle } from 'lucide-react';
+import { CheckCircle, LoaderCircle } from 'lucide-react';
 import { QrCodePlaceholder } from '@/components/qr-code-placeholder';
 import { Logo } from '@/components/logo';
-
-function AvatarUpload() {
-  return (
-    <div className="flex flex-col items-center space-y-4">
-        <div className="relative">
-            <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center border">
-                <User className="w-16 h-16 text-muted-foreground" />
-            </div>
-            <Button asChild size="icon" variant="outline" className="absolute -bottom-2 -right-2 rounded-full border-2 border-background bg-card hover:bg-muted">
-                 <Label htmlFor="photo-upload" className="cursor-pointer h-full w-full flex items-center justify-center">
-                    <Camera className="w-5 h-5" />
-                    <Input id="photo-upload" type="file" className="sr-only" accept="image/*" />
-                 </Label>
-            </Button>
-        </div>
-        <p className="text-sm text-muted-foreground">Foto (opcional)</p>
-    </div>
-  );
-}
+import { CustomerSignUpForm } from '@/components/customer-signup-form';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const bakerySlug = "pao-de-forno";
 
@@ -37,7 +20,23 @@ const benefits = [
     { text: 'Acompanhe seu pedido em tempo real.' },
   ];
 
+type Bakery = {
+  id: string;
+  name: string;
+  customUrl: string;
+};
+
 export default function TotemPage() {
+  const firestore = useFirestore();
+
+  const bakeryQuery = useMemoFirebase(() => {
+    if (!firestore || !bakerySlug) return null;
+    return query(collection(firestore, 'bakeries'), where('customUrl', '==', bakerySlug));
+  }, [firestore]);
+
+  const { data: bakeries, isLoading: isBakeryLoading } = useCollection<Bakery>(bakeryQuery);
+  const bakery = bakeries?.[0];
+
   return (
     <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-muted/40">
         <div className="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -81,23 +80,15 @@ export default function TotemPage() {
                 <CardDescription>É rápido e seus próximos pedidos serão ainda mais fáceis.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                <form className="space-y-6">
-                    <div className="flex justify-center">
-                        <AvatarUpload />
-                    </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="name">Seu Nome</Label>
-                    <Input id="name" placeholder="Seu nome completo" required />
-                    </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="phone">Celular</Label>
-                    <Input id="phone" type="tel" placeholder="(99) 99999-9999" required />
-                    <p className="text-xs text-muted-foreground">Usado para identificar seus pedidos.</p>
-                    </div>
-                    <Button type="submit" className="w-full font-bold">
-                    Criar Conta
-                    </Button>
-                </form>
+                    {isBakeryLoading && (
+                        <div className="flex justify-center items-center h-64">
+                            <LoaderCircle className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                    )}
+                    {bakery && <CustomerSignUpForm bakeryId={bakery.id} />}
+                    {!isBakeryLoading && !bakery && (
+                        <p className="text-center text-destructive">Configuração de padaria não encontrada.</p>
+                    )}
                 </CardContent>
             </Card>
         </div>

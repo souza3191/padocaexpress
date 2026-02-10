@@ -217,15 +217,19 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Customer",
       "type": "object",
-      "description": "Represents a customer of the Padoca Express platform.",
+      "description": "Represents a customer of a specific bakery.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the Customer entity."
         },
+        "bakeryId": {
+          "type": "string",
+          "description": "Reference to Bakery."
+        },
         "phoneNumber": {
           "type": "string",
-          "description": "The customer's phone number (used for authentication)."
+          "description": "The customer's phone number."
         },
         "name": {
           "type": "string",
@@ -239,6 +243,7 @@
       },
       "required": [
         "id",
+        "bakeryId",
         "phoneNumber",
         "name"
       ]
@@ -372,14 +377,18 @@
         }
       },
       {
-        "path": "/customers/{customerId}",
+        "path": "/bakeries/{bakeryId}/customers/{customerId}",
         "definition": {
           "entityName": "Customer",
           "schema": {
             "$ref": "#/backend/entities/Customer"
           },
-          "description": "Stores customer information.",
+          "description": "Stores customer information for a specific bakery.",
           "params": [
+            {
+              "name": "bakeryId",
+              "description": "The unique identifier for the bakery."
+            },
             {
               "name": "customerId",
               "description": "The unique identifier for the customer."
@@ -408,7 +417,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to support the \"PãoNaHora\" application, a platform connecting bakeries with customers for online ordering and scheduling pickups. The structure prioritizes authorization independence, security, and scalability, adhering to the core design principles outlined. This design avoids hierarchical authorization dependencies, ensuring secure list operations and clear ownership. \n\n**Authorization Independence and QAPs (Rules are not Filters):**\n\n*   **Bakeries:** Each bakery document stores all necessary information for its management. \n*   **Products:** Each product includes the `bakeryId`, enabling listing products specific to a bakery without requiring `get()` calls to the parent bakery document. Security rules can directly enforce that only the bakery with the matching `bakeryId` can modify the products.\n*   **Customers:** Customer data is stored under `/customers/{customerId}`. Orders store `customerId` to reference the customer who placed the order. \n*   **Orders:** Orders are stored under `/bakeries/{bakeryId}/orders/{orderId}`. Each order contains the `customerId` and all data to allow the bakery to manage the order without accessing the customer document, ensuring Authorization Independence.\n*   **TimeSlots:** TimeSlots are stored under `/bakeries/{bakeryId}/timeSlots/{timeSlotId}`. Each time slot contains information about its `capacity` and `availableSpots`, allowing to manage the time slots related to the bakery without requiring `get()` calls to the parent bakery document.\n\n**Structural Segregation:**\n\n*   Data with different access requirements is segregated. For instance, bakery-specific products are stored under `/bakeries/{bakeryId}/products/{productId}` rather than a single `/products` collection, enabling specific security rules for each bakery's products.\n\n**Access Modeling:**\n\n*   Private data for bakeries is managed using path-based ownership (`/bakeries/{bakeryId}`).\n*   Hierarchical paths are used for relationships like a bakery having many products (`/bakeries/{bakeryId}/products/{productId}`).\n\n**Denormalization:**\n\n*   The `Order` document denormalizes the `customerId` and `bakeryId`, allowing rules to validate customer and bakery relationships without additional reads. This is crucial for atomic operations and simplifies security rules.\n"
+    "reasoning": "The Firestore data structure is designed to support the \"Padoca Express\" application, a platform connecting bakeries with customers for online ordering and scheduling pickups. The structure prioritizes authorization independence, security, and scalability. Key decisions include nesting customer and product data within bakeries to allow for owner-based security rules, while keeping a logical separation of concerns. This design avoids hierarchical authorization dependencies where possible, ensuring secure list operations and clear ownership.\n\n**Authorization Independence and QAPs (Rules are not Filters):**\n\n*   **Bakeries:** Each bakery document stores all necessary information for its management. \n*   **Products:** Each product includes the `bakeryId` and is nested under the bakery, enabling listing products specific to a bakery and enforcing rules where only the owner can modify them.\n*   **Customers:** Customer data is stored under `/bakeries/{bakeryId}/customers/{customerId}`. This allows bakery owners to list their own customers, while rules can be structured to give customers access to their own data if needed in the future.\n*   **Orders:** Orders are stored under `/bakeries/{bakeryId}/orders/{orderId}`. Each order contains the `customerId` and `bakeryId` to allow for efficient rule enforcement without extra database reads.\n*   **TimeSlots:** TimeSlots are nested under the bakery to allow owner-only management.\n"
   }
 }
-    

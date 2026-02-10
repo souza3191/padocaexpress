@@ -2,35 +2,27 @@
  * Core Philosophy:
  * This ruleset establishes a security model for the "Padoca Express" application.
  * The core principle is a separation of public browsing data and private, user-owned data.
- * Bakery information, including products and available time slots, is publicly readable to allow
- * any user (including unauthenticated ones) to browse offerings. Customer data is strictly private
- * and accessible only by the owning user. Orders represent a shared resource, accessible by the
- * customer who placed it and the owner of the bakery it was placed at.
+ * Bakery information and products are publicly readable. Customer data and orders are private
+ * and access is controlled based on ownership (either the customer or the bakery owner).
  *
  * Data Structure:
  * - /bakeries/{bakeryId}: Publicly readable bakery profiles, writable only by the owner.
  * - /bakeries/{bakeryId}/products/{productId}: Publicly readable products, writable by the bakery owner.
+ * - /bakeries/{bakeryId}/customers/{customerId}: Private customer data, readable by the bakery owner, creatable by anyone.
  * - /bakeries/{bakeryId}/timeSlots/{timeSlotId}: Publicly readable time slots, writable by the bakery owner.
  * - /bakeries/{bakeryId}/orders/{orderId}: Private orders, accessible by the customer and bakery owner.
- * - /customers/{customerId}: Private customer profiles, accessible only by the owner.
  *
  * Key Security Decisions:
- * - Ownership is enforced via an `ownerId` field on the `bakeries` documents.
- * - No User Listing: The top-level `/customers` collection cannot be listed to protect user privacy.
- * - No Order Listing: The `/bakeries/{bakeryId}/orders` collection cannot be listed to prevent
- *   customers from seeing each other's orders. The application must use specific queries
- *   (e.g., `where('customerId', '==', auth.uid)`) to fetch a user's own orders.
+ * - Bakery ownership is enforced via an `ownerId` field on the `bakeries` documents.
+ * - Customer data is nested within a bakery to scope it correctly. This allows bakery owners to
+ *   list their own customers, which is a requirement for the dashboard.
+ * - Order listing is allowed for the bakery owner so they can manage incoming orders on their dashboard.
  *
  * Denormalization for Authorization:
  * - The `Order` document contains a `customerId` and `bakeryId`. This denormalization is critical
  *   for writing efficient and secure rules that can check order ownership without needing extra
  *   database reads to other collections.
- * - The `Product` and `TimeSlot` documents contain a `bakeryId`, ensuring their context is self-contained.
- *
- * Structural Segregation:
- * - Public data (bakeries, products) and private data (customers, orders) are stored in
- *   separate collections or paths. This clear separation simplifies rules and prevents accidental
- *   data leakage, especially for list operations.
+ * - The `Product`, `TimeSlot`, and `Customer` documents contain a `bakeryId` to ensure their context is self-contained.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -95,27 +87,6 @@ service cloud.firestore {
     }
 
     // --------------------------------------------------------------------
-    // Customer Rules
-    // --------------------------------------------------------------------
-
-    /**
-     * @description Manages private customer profile data.
-     * @path /customers/{customerId}
-     * @allow (get/update/delete) A signed-in user ('user_abc') can access their own document at /customers/user_abc.
-     * @allow (create) A new user ('user_xyz') can create their own profile at /customers/user_xyz.
-     * @deny (get) A signed-in user ('user_abc') cannot access another user's document at /customers/user_xyz.
-     * @deny (list) No user can list all documents in the /customers collection.
-     * @principle Restricts access to a user's own data tree (Ownership).
-     */
-    match /customers/{customerId} {
-      allow get: if isOwner(customerId);
-      allow list: if false; // Prevent listing all users
-      allow create: if isOwner(customerId) && request.resource.data.id == customerId;
-      allow update: if isExistingOwner(customerId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(customerId);
-    }
-
-    // --------------------------------------------------------------------
     // Bakery Rules
     // --------------------------------------------------------------------
 
@@ -146,6 +117,19 @@ service cloud.firestore {
     }
 
     /**
+     * @description Manages customer profiles for a specific bakery.
+     * @path /bakeries/{bakeryId}/customers/{customerId}
+     * @allow (list, get, update, delete) Only the bakery owner can manage their customers.
+     * @allow (create) Anyone can create a new customer profile for a bakery, as long as the bakeryId is correct. This supports guest/totem signup.
+     * @principle Owner-Controlled Subcollection.
+     */
+    match /bakeries/{bakeryId}/customers/{customerId} {
+      allow list, get, update, delete: if isBakeryOwner(bakeryId);
+      allow create: if request.resource.data.bakeryId == bakeryId;
+    }
+
+
+    /**
      * @description Manages public pickup time slots for a bakery.
      * @path /bakeries/{bakeryId}/timeSlots/{timeSlotId}
      * @allow (get/list) Any user can view the available time slots for any bakery.
@@ -161,15 +145,15 @@ service cloud.firestore {
      * @description Manages customer orders for a specific bakery.
      * @path /bakeries/{bakeryId}/orders/{orderId}
      * @allow (get) The customer who created the order and the bakery owner can read it.
+     * @allow (list) The bakery owner can list all orders to manage them.
      * @allow (create) A signed-in customer can create their own order.
      * @allow (update) Only the bakery owner can update the order status.
      * @allow (delete) The customer who created the order can delete (cancel) it.
-     * @deny (list) No user can list all orders for a bakery to protect customer privacy.
-     * @principle Shared Access (customer can create/read, bakery owner can update/read).
+     * @principle Shared Access (customer can create/read, bakery owner can update/read/list).
      */
     match /bakeries/{bakeryId}/orders/{orderId} {
       allow get: if isOrderCustomer(resource.data.customerId) || isBakeryOwner(bakeryId);
-      allow list: if false; // Prevents customers from listing each other's orders.
+      allow list: if isBakeryOwner(bakeryId); // Allow owner to list orders
       allow create: if isValidNewOrder(bakeryId);
       allow update: if isBakeryOwner(bakeryId);
       allow delete: if resource != null && isOrderCustomer(resource.data.customerId);
@@ -187,4 +171,3 @@ service cloud.firestore {
     }
   }
 }
-    
