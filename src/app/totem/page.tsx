@@ -48,7 +48,7 @@ export default function TotemPage() {
                         Que tal não ter que ficar na fila?
                     </h1>
                     <p className="mt-4 text-center text-lg text-muted-foreground">
-                        Cadastre-se no PãoNaHora e agende a retirada do seu pão quentinho.
+                        Cadastre-se no Padoca Express e agende a retirada do seu pão quentinho.
                     </p>
                 </div>
 

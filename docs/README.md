@@ -1,6 +1,6 @@
-# PãoNaHora - Resumo Visual do Aplicativo
+# Padoca Express - Resumo Visual do Aplicativo
 
-Este documento fornece uma visão geral das principais telas e funcionalidades que construímos para o aplicativo PãoNaHora.
+Este documento fornece uma visão geral das principais telas e funcionalidades que construímos para o aplicativo Padoca Express.
 
 ---
 
@@ -9,7 +9,7 @@ Este documento fornece uma visão geral das principais telas e funcionalidades q
 O cliente interage com a vitrine da padaria, faz seus pedidos e pode se cadastrar.
 
 1.  **Página Inicial (`/`)**
-    *   **Propósito:** Apresentar o serviço PãoNaHora para donos de padaria.
+    *   **Propósito:** Apresentar o serviço Padoca Express para donos de padaria.
     *   **Funcionalidades:**
         *   Banner principal destacando os benefícios.
         *   Seção "Para Padarias" com as vantagens da plataforma.

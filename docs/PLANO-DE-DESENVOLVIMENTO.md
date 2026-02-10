@@ -1,6 +1,6 @@
-# Plano de Desenvolvimento - PãoNaHora
+# Plano de Desenvolvimento - Padoca Express
 
-Este documento descreve o plano de ação para transformar o protótipo visual do PãoNaHora em um aplicativo web totalmente funcional. Seguiremos uma abordagem passo a passo, construindo a base técnica antes de adicionar a interatividade completa.
+Este documento descreve o plano de ação para transformar o protótipo visual do Padoca Express em um aplicativo web totalmente funcional. Seguiremos uma abordagem passo a passo, construindo a base técnica antes de adicionar a interatividade completa.
 
 ---
 

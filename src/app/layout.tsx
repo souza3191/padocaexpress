@@ -13,7 +13,7 @@ const ptSans = PT_Sans({
 
 
 export const metadata: Metadata = {
-  title: 'PãoNaHora',
+  title: 'Padoca Express',
   description: 'Agendamento de pães e produtos de padaria.',
 };
 
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head />
       <body className={cn("font-body bg-background antialiased", ptSans.variable)} suppressHydrationWarning>
         {children}

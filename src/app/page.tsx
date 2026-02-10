@@ -47,7 +47,7 @@ export default function Home() {
                 Sua padaria online. Seu cliente sem fila.
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground">
-                Com o PãoNaHora, sua padaria oferece a melhor experiência de compra. Agendamento fácil, retirada rápida e pão sempre quentinho.
+                Com o Padoca Express, sua padaria oferece a melhor experiência de compra. Agendamento fácil, retirada rápida e pão sempre quentinho.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button asChild size="lg" className="font-bold">
@@ -78,7 +78,7 @@ export default function Home() {
             <div className="space-y-4 text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold font-headline">Transforme a gestão do seu negócio</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Veja como o PãoNaHora ajuda sua padaria a vender mais, reduzir custos e fidelizar clientes.
+                Veja como o Padoca Express ajuda sua padaria a vender mais, reduzir custos e fidelizar clientes.
               </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-3">

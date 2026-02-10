@@ -8,7 +8,7 @@ import { Link as LinkIcon, Palette, Clock, Upload, Users, Copy, Tablet } from 'l
 import Link from 'next/link';
 
 export default function SettingsPage() {
-  const storeLink = "paonahora.app/pao-de-forno";
+  const storeLink = "padoca.express/pao-de-forno";
 
   return (
     <div className="flex-1 space-y-8 p-4 md:p-8">
