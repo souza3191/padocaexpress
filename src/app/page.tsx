@@ -40,7 +40,7 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1">
-        <section className="relative w-full py-20 md:py-32 lg:py-40 bg-card">
+        <section className="relative w-full pt-40 md:pt-52 lg:pt-60 pb-20 md:pb-32 lg:pb-40 bg-card">
           <div className="container mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-8 items-center">
             <div className="space-y-6 text-center md:text-left">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-headline tracking-tight text-primary">
@@ -51,7 +51,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button asChild size="lg" className="font-bold">
-                  <Link href="/cadastro-padaria">Cadastre sua Padaria</Link>
+                  <Link href="/cadastro-padaria">Começar Agora</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="font-bold">
                   <Link href="#features">Saiba Mais</Link>
