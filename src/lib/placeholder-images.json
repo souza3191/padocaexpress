@@ -3,7 +3,7 @@
     {
       "id": "logo-padoca-express",
       "description": "Logo do Padoca Express",
-      "imageUrl": "https://storage.googleapis.com/stabl-media/6f13155f-a319-4a1e-8126-d626359d9921.png",
+      "imageUrl": "https://placehold.co/160x40/4A2B1D/F0EAD6?text=Padoca+Express",
       "imageHint": "padoca express logo"
     },
     {
@@ -39,7 +39,7 @@
     {
       "id": "hero-image",
       "description": "Vitrine de pães artesanais variados",
-      "imageUrl": "https://images.unsplash.com/photo-1578551680196-3687e2246a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYWtlcnklMjBzdG9yZXxlbnwwfHx8fDE3NzA1NjQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1534352528209-a1d2e50519a7?q=80&w=1080",
       "imageHint": "bakery storefront"
     },
     {
