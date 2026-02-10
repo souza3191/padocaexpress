@@ -8,6 +8,9 @@ import { cn } from '@/lib/utils';
 const generateTimeSlots = () => {
   const slots = [];
   const now = new Date();
+  // Add 15 mins to current time to prevent ordering for the immediate past
+  now.setMinutes(now.getMinutes() + 15);
+
   const openingTime = new Date();
   openingTime.setHours(6, 0, 0, 0); // 6:00 AM
 
@@ -31,28 +34,37 @@ const generateTimeSlots = () => {
   return slots;
 };
 
-export default function TimeSlotPicker() {
+interface TimeSlotPickerProps {
+    selectedSlot: string | undefined;
+    onSlotChange: (slot: string) => void;
+}
+
+export default function TimeSlotPicker({ selectedSlot, onSlotChange }: TimeSlotPickerProps) {
   const [timeSlots, setTimeSlots] = useState<Date[]>([]);
-  const [selectedSlot, setSelectedSlot] = useState<string | undefined>();
   
   useEffect(() => {
-    setTimeSlots(generateTimeSlots());
+    const slots = generateTimeSlots();
+    setTimeSlots(slots);
+    // Set default selected slot to the first available one
+    if (slots.length > 0 && !selectedSlot) {
+        onSlotChange(slots[0].toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }))
+    }
   }, []);
 
   if (timeSlots.length === 0) {
-    return <p className="text-muted-foreground">Carregando horários disponíveis...</p>;
+    return <p className="text-muted-foreground">Nenhum horário disponível para hoje.</p>;
   }
 
   return (
     <RadioGroup
       value={selectedSlot}
-      onValueChange={setSelectedSlot}
+      onValueChange={onSlotChange}
       className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2"
     >
       {timeSlots.map(slot => {
         const timeString = slot.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        // Example of disabling a slot
-        const isDisabled = timeString === '18:30'; 
+        // Example of disabling a slot, can be extended with real data
+        const isDisabled = false; 
         
         return (
           <div key={timeString}>

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from './ui/badge';
 import { PlusCircle } from 'lucide-react';
+import { useCart, type CartItem } from '@/context/cart-context';
 
 type Product = {
   id: string;
@@ -16,8 +17,19 @@ type Product = {
 };
 
 export function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
   const image = product.imageId ? PlaceHolderImages.find((img) => img.id === product.imageId) : null;
   const displayImageUrl = image?.imageUrl || product.imageUrl;
+
+  const handleAddToCart = () => {
+    const itemToAdd: Omit<CartItem, 'quantity'> = {
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      imageUrl: displayImageUrl
+    };
+    addToCart(itemToAdd);
+  };
 
   return (
     <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
@@ -48,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="text-xl font-bold text-primary">
             {product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
         </p>
-        <Button disabled={!product.isAvailable}>
+        <Button disabled={!product.isAvailable} onClick={handleAddToCart}>
           <PlusCircle className="mr-2 h-4 w-4" />
           Adicionar
         </Button>
