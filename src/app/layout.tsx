@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head />
-      <body className={cn("font-body bg-background antialiased", ptSans.variable)} suppressHydrationWarning>
+      <body className={cn("font-body antialiased", ptSans.variable)} suppressHydrationWarning>
         <FirebaseClientProvider>
           {children}
           <Toaster />
@@ -34,5 +34,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-    
