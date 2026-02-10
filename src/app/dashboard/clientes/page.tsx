@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { MoreHorizontal, FileText, Users, Crown } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const customers = [
   {
@@ -13,7 +14,7 @@ const customers = [
     totalSpent: 35.00,
     orderCount: 1,
     lastOrder: 'Hoje',
-    avatarUrl: 'https://picsum.photos/seed/112/100/100'
+    avatarId: 'avatar-juliana'
   },
   {
     id: 'cust_05',
@@ -22,7 +23,7 @@ const customers = [
     totalSpent: 128.75,
     orderCount: 5,
     lastOrder: 'Semana passada',
-    avatarUrl: 'https://picsum.photos/seed/116/100/100'
+    avatarId: 'avatar-carla'
   },
   {
     id: 'cust_02',
@@ -31,7 +32,7 @@ const customers = [
     totalSpent: 33.00,
     orderCount: 1,
     lastOrder: 'Hoje',
-    avatarUrl: 'https://picsum.photos/seed/113/100/100'
+    avatarId: 'avatar-marcos'
   },
   {
     id: 'cust_03',
@@ -40,7 +41,7 @@ const customers = [
     totalSpent: 20.00,
     orderCount: 1,
     lastOrder: 'Ontem',
-    avatarUrl: 'https://picsum.photos/seed/114/100/100'
+    avatarId: 'avatar-beatriz'
   },
   {
     id: 'cust_04',
@@ -49,7 +50,7 @@ const customers = [
     totalSpent: 8.50,
     orderCount: 1,
     lastOrder: '2 dias atrás',
-    avatarUrl: 'https://picsum.photos/seed/115/100/100'
+    avatarId: 'avatar-leonardo'
   },
 ];
 
@@ -109,42 +110,45 @@ export default function CustomersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {sortedCustomers.map((customer) => (
-                <TableRow key={customer.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-4">
-                      <Avatar className="hidden h-9 w-9 sm:flex">
-                        <AvatarImage src={customer.avatarUrl} alt="Avatar" />
-                        <AvatarFallback>{customer.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                      </Avatar>
-                      <div className="font-medium">{customer.name}</div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden sm:table-cell">{customer.phone}</TableCell>
-                  <TableCell className="hidden md:table-cell">{customer.lastOrder}</TableCell>
-                  <TableCell className="text-right">{customer.orderCount}</TableCell>
-                  <TableCell className="text-right">
-                    {customer.totalSpent.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
-                  </TableCell>
-                  <TableCell>
-                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Ações</DropdownMenuLabel>
-                        <DropdownMenuItem>
-                          <FileText className="mr-2 h-4 w-4" />
-                          Ver Histórico de Pedidos
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {sortedCustomers.map((customer) => {
+                const avatar = PlaceHolderImages.find(img => img.id === customer.avatarId);
+                return (
+                  <TableRow key={customer.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-4">
+                        <Avatar className="hidden h-9 w-9 sm:flex">
+                          <AvatarImage src={avatar?.imageUrl} alt={avatar?.description} />
+                          <AvatarFallback>{customer.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                        </Avatar>
+                        <div className="font-medium">{customer.name}</div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">{customer.phone}</TableCell>
+                    <TableCell className="hidden md:table-cell">{customer.lastOrder}</TableCell>
+                    <TableCell className="text-right">{customer.orderCount}</TableCell>
+                    <TableCell className="text-right">
+                      {customer.totalSpent.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                    </TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                          <DropdownMenuItem>
+                            <FileText className="mr-2 h-4 w-4" />
+                            Ver Histórico de Pedidos
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
             </TableBody>
           </Table>
       </div>

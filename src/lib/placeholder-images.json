@@ -21,19 +21,19 @@
     {
       "id": "cafe-expresso",
       "description": "Xícara de café expresso quente",
-      "imageUrl": "https://images.unsplash.com/photo-1695694381063-d324092fb4a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWZlJTIweGljYXJhfGVufDB8fHx8MTc3MDU1NTYyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1511920183359-b1a9f53c2c79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxleHByZXNzbyUyMGN1cHxlbnwwfHx8fDE3NzE0MTc5MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cafe xicara"
     },
     {
       "id": "pao-doce",
       "description": "Pão doce com cobertura de coco",
-      "imageUrl": "https://images.unsplash.com/photo-1621204899535-4313399583c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzd2VldCUyMGJyZWFkfGVufDB8fHx8MTc3MDYyODQ5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1621204899535-4313399583c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzd2VldCUyMGJyZWFkfGVufDB8fHx8fDE3NzA2Mjg0OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pao doce"
     },
     {
       "id": "logo-pao-forno",
       "description": "Logo da padaria Pão de Forno",
-      "imageUrl": "https://picsum.photos/seed/206/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1598379029993-2947273187a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWtlcnklMjBsb2dvfGVufDB8fHx8fDE3NzE0MTgwODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "logo padaria"
     },
     {
@@ -57,7 +57,7 @@
     {
       "id": "customer-ordering",
       "description": "Cliente feliz usando o celular para agendar pedido em uma padaria",
-      "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBvcmRlcmluZyUyMGZvb2QlMjBvbiUyMHBob25lfGVufDB8fHx8MTc3MDU2NDYyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBvcmRlcmluZyUyMGZvb2QlMjBvbiUyMHBob25lfGVufDB8fHx8fDE3NzA1NjQ2MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "customer phone"
     },
     {
@@ -81,7 +81,7 @@
     {
       "id": "bolo-fuba",
       "description": "Bolo de fubá com goiabada",
-      "imageUrl": "https://images.unsplash.com/photo-1639739487143-69e062e73432?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JuJTIwY2FrZXxlbnwwfHx8fDE3NzA2Mjg2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639739487143-69e06a0e5f82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JuJTIwY2FrZXxlbnwwfHx8fDE3NzA2Mjg2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bolo fuba"
     },
     {
@@ -89,6 +89,42 @@
       "description": "Sonho recheado com creme",
       "imageUrl": "https://images.unsplash.com/photo-1624483129037-56339a6ac3e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjcmVhbSUyMGRvbnV0fGVufDB8fHx8fDE3NzA2Mjg2NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sonho creme"
+    },
+    {
+      "id": "avatar-user-pao-forno",
+      "description": "Avatar do usuário Pão de Forno",
+      "imageUrl": "https://images.unsplash.com/photo-1598379029993-2947273187a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWtlcnklMjBsb2dvfGVufDB8fHx8fDE3NzE0MTgwODF8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "bakery logo"
+    },
+    {
+      "id": "avatar-juliana",
+      "description": "Avatar de Juliana Paes",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMHdvbWFufGVufDB8fHx8fDE3NzE0MTg2MjJ8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-carla",
+      "description": "Avatar de Carla Dias",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb3J0cmFpdCUyMHdvbWFufGVufDB8fHx8fDE3NzE0MTg2MjJ8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-marcos",
+      "description": "Avatar de Marcos Alves",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMG1hbnxlbnwwfHx8fDE3NzE0MTg2NjB8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "avatar-beatriz",
+      "description": "Avatar de Beatriz Martins",
+      "imageUrl": "https://images.unsplash.com/photo-1554151228-14d9def656e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb3J0cmFpdCUyMHdvbWFufGVufDB8fHx8fDE3NzE0MTg2MjJ8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar-leonardo",
+      "description": "Avatar de Leonardo Faria",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb3J0cmFpdCUyMG1hbnxlbnwwfHx8fDE3NzE0MTg2NjB8MA&ixlib=rb-4.1.0&q=80&w=100",
+      "imageHint": "man portrait"
     }
   ]
 }

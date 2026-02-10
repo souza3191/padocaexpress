@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/sidebar';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/logo';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutGrid, label: 'Visão Geral' },
@@ -48,6 +49,7 @@ const navItems = [
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'avatar-user-pao-forno');
 
   return (
     <SidebarProvider>
@@ -91,7 +93,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-auto justify-start gap-2 px-2">
                 <Avatar className="h-8 w-8">
-                  <AvatarImage src="https://picsum.photos/seed/111/100/100" alt="Avatar do usuário" />
+                  <AvatarImage src={userAvatar?.imageUrl} alt={userAvatar?.description} />
                   <AvatarFallback>PF</AvatarFallback>
                 </Avatar>
                 <div className="hidden sm:flex sm:flex-col sm:items-start">
