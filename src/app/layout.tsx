@@ -23,9 +23,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR">
       <head />
-      <body className={cn("font-body bg-background antialiased", ptSans.variable)}>
+      <body className={cn("font-body bg-background antialiased", ptSans.variable)} suppressHydrationWarning>
         {children}
         <Toaster />
       </body>
