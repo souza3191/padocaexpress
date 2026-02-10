@@ -4,74 +4,91 @@
 
 @layer base {
   :root {
-    --background: 60 56% 91%;
-    --foreground: 25 20% 15%;
-    --card: 60 56% 98%;
-    --card-foreground: 25 20% 15%;
-    --popover: 60 56% 98%;
-    --popover-foreground: 25 20% 15%;
-    --primary: 25 100% 24%;
-    --primary-foreground: 34 44% 95%;
-    --secondary: 34 44% 80%;
-    --secondary-foreground: 25 100% 24%;
-    --muted: 34 44% 85%;
-    --muted-foreground: 34 25% 45%;
-    --accent: 34 44% 64%;
-    --accent-foreground: 25 100% 15%;
+    --background: 42 48% 89%; /* Cream */
+    --foreground: 18 44% 20%; /* Dark Brown */
+    
+    --card: 42 48% 93%; /* Slightly lighter/different cream for cards */
+    --card-foreground: 18 44% 20%; /* Dark Brown */
+    
+    --popover: 42 48% 93%;
+    --popover-foreground: 18 44% 20%;
+
+    --primary: 27 81% 53%; /* Orange */
+    --primary-foreground: 18 44% 98%; /* Very light text for on-orange buttons */
+
+    --secondary: 27 60% 85%; /* Lighter orange/tan */
+    --secondary-foreground: 27 81% 40%; /* Darker orange for text on light orange bg */
+    
+    --muted: 42 30% 80%; /* Muted version of cream background */
+    --muted-foreground: 18 30% 40%; /* Muted version of dark brown */
+
+    --accent: 27 81% 60%; /* Slightly lighter orange for accents */
+    --accent-foreground: 18 44% 15%; /* Dark brown for text on accents */
+    
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 34 44% 80%;
-    --input: 34 44% 85%;
-    --ring: 34 44% 64%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    
+    --border: 42 30% 75%; /* Border based on muted cream */
+    --input: 42 30% 80%; /* Input background based on muted cream */
+    --ring: 27 81% 53%; /* Ring color is primary orange */
+
+    --chart-1: 27 81% 53%;
+    --chart-2: 18 44% 40%;
+    --chart-3: 27 60% 70%;
+    --chart-4: 18 30% 60%;
+    --chart-5: 27 81% 40%;
+
     --radius: 0.5rem;
-    --sidebar-background: 60 56% 96%;
-    --sidebar-foreground: 25 20% 15%;
-    --sidebar-primary: 25 100% 24%;
-    --sidebar-primary-foreground: 34 44% 95%;
-    --sidebar-accent: 34 44% 85%;
-    --sidebar-accent-foreground: 25 100% 24%;
-    --sidebar-border: 34 44% 80%;
-    --sidebar-ring: 34 44% 64%;
+
+    /* Sidebar colors */
+    --sidebar-background: 42 48% 92%; /* Cream, slightly different from main bg */
+    --sidebar-foreground: 18 44% 20%;
+    --sidebar-primary: 27 81% 53%;
+    --sidebar-primary-foreground: 18 44% 98%;
+    --sidebar-accent: 42 30% 85%;
+    --sidebar-accent-foreground: 18 44% 20%;
+    --sidebar-border: 42 30% 75%;
+    --sidebar-ring: 27 81% 53%;
   }
 
   .dark {
-    --background: 25 10% 10%;
-    --foreground: 60 30% 95%;
-    --card: 25 10% 12%;
-    --card-foreground: 60 30% 95%;
-    --popover: 25 10% 10%;
-    --popover-foreground: 60 30% 95%;
-    --primary: 34 44% 64%;
-    --primary-foreground: 25 100% 15%;
-    --secondary: 34 20% 30%;
-    --secondary-foreground: 34 44% 90%;
-    --muted: 34 20% 20%;
-    --muted-foreground: 34 20% 65%;
-    --accent: 34 30% 40%;
-    --accent-foreground: 34 44% 90%;
+    --background: 18 20% 10%; /* Very dark brown */
+    --foreground: 42 48% 89%; /* Cream text */
+
+    --card: 18 20% 15%; /* Slightly lighter dark brown */
+    --card-foreground: 42 48% 89%;
+
+    --popover: 18 20% 10%;
+    --popover-foreground: 42 48% 89%;
+
+    --primary: 27 81% 53%; /* Orange remains primary */
+    --primary-foreground: 18 44% 15%; /* Dark text for on-orange buttons */
+    
+    --secondary: 18 20% 25%; /* Muted dark brown */
+    --secondary-foreground: 42 48% 90%;
+    
+    --muted: 18 20% 20%;
+    --muted-foreground: 42 20% 65%;
+    
+    --accent: 27 81% 45%; /* Darker orange for accents */
+    --accent-foreground: 42 48% 95%;
+    
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 34 20% 30%;
-    --input: 34 20% 30%;
-    --ring: 34 44% 64%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 25 10% 12%;
-    --sidebar-foreground: 60 30% 95%;
-    --sidebar-primary: 34 44% 64%;
-    --sidebar-primary-foreground: 25 100% 15%;
-    --sidebar-accent: 34 20% 20%;
-    --sidebar-accent-foreground: 34 44% 90%;
-    --sidebar-border: 34 20% 30%;
-    --sidebar-ring: 34 44% 64%;
+    
+    --border: 18 20% 25%;
+    --input: 18 20% 25%;
+    --ring: 27 81% 53%;
+    
+    /* Dark Sidebar colors */
+    --sidebar-background: 18 20% 12%; 
+    --sidebar-foreground: 42 48% 89%;
+    --sidebar-primary: 27 81% 53%;
+    --sidebar-primary-foreground: 18 44% 15%;
+    --sidebar-accent: 18 20% 20%;
+    --sidebar-accent-foreground: 42 48% 90%;
+    --sidebar-border: 18 20% 25%;
+    --sidebar-ring: 27 81% 53%;
   }
 }
 

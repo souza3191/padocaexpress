@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "logo-padoca-express",
+      "description": "Logo do Padoca Express",
+      "imageUrl": "https://storage.googleapis.com/stabl-media/6f13155f-a319-4a1e-8126-d626359d9921.png",
+      "imageHint": "padoca express logo"
+    },
+    {
       "id": "pao-frances",
       "description": "Cesta de pães franceses crocantes",
       "imageUrl": "https://images.unsplash.com/photo-1549931276-8853d4205510?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmVuY2glMjBicmVhZHxlbnwwfHx8fDE3NzA2Mjg0MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
