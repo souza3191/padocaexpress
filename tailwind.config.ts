@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        sans: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
         body: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
         headline: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
       },
@@ -65,16 +65,6 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
-        dark: {
-          900: '#050505',
-          800: '#0A0A0A',
-          700: '#121212',
-        },
-        brand: {
-          gold: '#F59E0B',
-          orange: '#EA580C',
-          light: '#FDE68A',
-        }
       },
       borderRadius: {
         lg: 'var(--radius)',
