@@ -56,7 +56,7 @@ export default function BakeryPage() {
     <div className="flex flex-col min-h-screen">
       <header className="py-4 px-6 md:px-10 border-b flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-sm z-10">
         <div className="flex items-center gap-4">
-          {logoUrl && <Image src={logoUrl} alt={`Logo da ${name}`} width={40} height={40} className="rounded-full" /> }
+          {logoUrl && <Image src={logoUrl} alt={`Logo da ${name}`} width={40} height={40} className="rounded-full" unoptimized /> }
           <h1 className="text-2xl font-bold">{name}</h1>
         </div>
         <div className='flex items-center gap-4'>

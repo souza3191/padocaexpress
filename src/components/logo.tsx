@@ -15,6 +15,8 @@ export function Logo({ className }: { className?: string }) {
               alt={logoImage.description}
               fill
               className="object-contain"
+              unoptimized
+              priority
             />
         </div>
       ) : (

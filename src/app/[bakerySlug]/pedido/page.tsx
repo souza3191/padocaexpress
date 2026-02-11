@@ -211,7 +211,7 @@ export default function CheckoutPage() {
                         {items.map(item => (
                             <li key={item.id} className="flex justify-between items-center text-sm">
                                 <div className="flex items-center gap-3">
-                                    <Image src={item.imageUrl || `https://picsum.photos/seed/${item.id}/100/100`} alt={item.name} width={40} height={40} className="rounded-md" />
+                                    <Image src={item.imageUrl || `https://picsum.photos/seed/${item.id}/100/100`} alt={item.name} width={40} height={40} className="rounded-md" unoptimized />
                                     <div>
                                         <span>{item.quantity}x {item.name}</span>
                                         <p className="text-muted-foreground">R$ {item.price.toFixed(2)}</p>

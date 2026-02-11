@@ -32,10 +32,10 @@ export default function BakerySignUp() {
   const form = useForm<z.infer<typeof signUpSchema>>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
-      bakeryName: '',
-      ownerName: '',
-      email: '',
-      password: '',
+      bakeryName: 'Pão de Mel',
+      ownerName: 'Felipe Souza',
+      email: 'contato@paodemel.com',
+      password: 'paodemel',
     },
   });
 

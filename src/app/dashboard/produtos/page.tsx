@@ -127,6 +127,7 @@ export default function ProductsPage() {
                         src={imageUrl}
                         width="64"
                         data-ai-hint={image?.imageHint}
+                        unoptimized
                       />
                     ) : (
                         <div className="aspect-square h-16 w-16 rounded-md bg-muted flex items-center justify-center text-xs text-muted-foreground">Sem Imagem</div>

@@ -42,6 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
             width={600}
             height={400}
             className="aspect-video object-cover"
+            unoptimized
           />
         ) : (
           <div className="aspect-video bg-muted flex items-center justify-center">
