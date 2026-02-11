@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { PT_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 
-const ptSans = PT_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
-  variable: '--font-pt-sans',
+  variable: '--font-plus-jakarta-sans',
 });
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head />
-      <body className={cn("font-body antialiased", ptSans.variable)} suppressHydrationWarning>
+      <body className={cn("font-body antialiased", jakarta.variable)} suppressHydrationWarning>
         <FirebaseClientProvider>
           {children}
           <Toaster />

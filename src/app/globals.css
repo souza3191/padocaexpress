@@ -52,43 +52,43 @@
   }
 
   .dark {
-    --background: 18 44% 8%; /* Very dark brown, from logo */
-    --foreground: 42 48% 93%; /* Warm cream, from logo */
+    --background: 0 0% 7%; /* #121212 */
+    --foreground: 0 0% 98%; /* #fafafa */
 
-    --card: 18 44% 12%; /* Slightly lighter dark brown for cards */
-    --card-foreground: 42 48% 93%;
+    --card: 0 0% 10%; /* #1a1a1a */
+    --card-foreground: 0 0% 98%;
 
-    --popover: 18 44% 8%;
-    --popover-foreground: 42 48% 93%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 27 81% 53%; /* Vivid Orange from logo */
-    --primary-foreground: 18 44% 15%; /* Dark text for on-orange buttons */
+    --primary: 39 92% 51%;  /* #f59e0b - brand-gold */
+    --primary-foreground: 0 0% 7%; /* Dark text for on-gold buttons */
     
-    --secondary: 18 44% 22%; /* Muted dark brown */
-    --secondary-foreground: 42 48% 90%;
+    --secondary: 23 93% 50%; /* #ea580c - brand-orange */
+    --secondary-foreground: 0 0% 98%;
     
-    --muted: 18 44% 18%;
-    --muted-foreground: 42 20% 70%;
+    --muted: 0 0% 15%; /* #262626 */
+    --muted-foreground: 0 0% 63%; /* #a1a1aa */
     
-    --accent: 27 81% 60%; /* Brighter Orange for hover/accents */
-    --accent-foreground: 18 44% 15%;
+    --accent: 39 92% 51%; /* same as primary */
+    --accent-foreground: 0 0% 7%;
     
-    --destructive: 0 70% 50%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 18 44% 18%;
-    --input: 18 44% 18%;
-    --ring: 27 81% 60%;
+    --border: 0 0% 12%; /* #1f1f1f */
+    --input: 0 0% 12%;
+    --ring: 39 92% 51%;
     
     /* Dark Sidebar colors */
-    --sidebar-background: 18 44% 10%; 
-    --sidebar-foreground: 42 48% 93%;
-    --sidebar-primary: 27 81% 53%;
-    --sidebar-primary-foreground: 18 44% 15%;
-    --sidebar-accent: 18 44% 16%;
-    --sidebar-accent-foreground: 42 48% 90%;
-    --sidebar-border: 18 44% 18%;
-    --sidebar-ring: 27 81% 53%;
+    --sidebar-background: 0 0% 10%; 
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 39 92% 51%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 39 92% 51%;
   }
 }
 
@@ -97,12 +97,75 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
-    background-color: hsl(var(--background));
+    @apply text-foreground bg-background;
     transition: background-color 0.3s ease;
   }
-  html.dark body {
-     background-color: hsl(var(--background));
-     background-image: radial-gradient(ellipse at 50% 0%, hsl(var(--primary) / 0.15), transparent 80%);
+
+  .text-gradient-gold {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
   }
+
+  .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}
+
+@layer components {
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0A0A0A; 
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #333; 
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #F59E0B; 
+    }
+    
+    .phone-mockup {
+        box-shadow: 0 0 0 2px #333, 0 0 0 6px #1a1a1a, 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    
+    .notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 28px;
+        background: #1a1a1a;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+        z-index: 20;
+    }
+
+    .snap-x-mandatory {
+        scroll-snap-type: x mandatory;
+    }
+    .snap-center {
+        scroll-snap-align: center;
+    }
+
 }
