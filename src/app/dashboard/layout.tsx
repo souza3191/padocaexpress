@@ -16,6 +16,7 @@ import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, Side
 import { Logo } from '@/components/logo';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useUser, useAuth } from '@/firebase';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutGrid, label: 'Visão Geral' },
@@ -98,6 +99,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="flex-1">
              {/* Can add breadcrumbs or page title here */}
           </div>
+          <ThemeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-auto justify-start gap-2 px-2">
@@ -138,5 +140,3 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     </SidebarProvider>
   );
 }
-
-    
