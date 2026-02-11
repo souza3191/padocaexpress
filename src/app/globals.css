@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --background: 42 48% 89%; /* Cream */
+    --background: 42 48% 95%; /* Lighter Cream */
     --foreground: 18 44% 20%; /* Dark Brown */
     
-    --card: 42 48% 93%; /* Slightly lighter/different cream for cards */
-    --card-foreground: 18 44% 20%; /* Dark Brown */
+    --card: 42 48% 98%; /* Even Lighter for cards */
+    --card-foreground: 18 44% 20%;
     
-    --popover: 42 48% 93%;
+    --popover: 42 48% 98%;
     --popover-foreground: 18 44% 20%;
 
     --primary: 27 81% 53%; /* Orange */
-    --primary-foreground: 18 44% 98%; /* Very light text for on-orange buttons */
+    --primary-foreground: 18 44% 98%;
 
-    --secondary: 27 60% 85%; /* Lighter orange/tan */
-    --secondary-foreground: 27 81% 40%; /* Darker orange for text on light orange bg */
+    --secondary: 27 60% 85%;
+    --secondary-foreground: 27 81% 40%;
     
-    --muted: 42 30% 80%; /* Muted version of cream background */
-    --muted-foreground: 18 30% 40%; /* Muted version of dark brown */
+    --muted: 42 30% 88%; /* Lighter muted cream */
+    --muted-foreground: 18 30% 40%;
 
-    --accent: 27 81% 60%; /* Slightly lighter orange for accents */
-    --accent-foreground: 18 44% 15%; /* Dark brown for text on accents */
+    --accent: 27 81% 60%;
+    --accent-foreground: 18 44% 15%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 42 30% 75%; /* Border based on muted cream */
-    --input: 42 30% 80%; /* Input background based on muted cream */
-    --ring: 27 81% 53%; /* Ring color is primary orange */
+    --border: 42 30% 80%; /* Adjusted border */
+    --input: 42 30% 88%;
+    --ring: 27 81% 53%;
 
     --chart-1: 27 81% 53%;
     --chart-2: 18 44% 40%;
@@ -40,26 +40,25 @@
 
     --radius: 0.5rem;
 
-    /* Sidebar colors */
-    --sidebar-background: 42 48% 92%; /* Cream, slightly different from main bg */
+    --sidebar-background: 42 48% 96%;
     --sidebar-foreground: 18 44% 20%;
     --sidebar-primary: 27 81% 53%;
     --sidebar-primary-foreground: 18 44% 98%;
-    --sidebar-accent: 42 30% 85%;
+    --sidebar-accent: 42 30% 89%;
     --sidebar-accent-foreground: 18 44% 20%;
-    --sidebar-border: 42 30% 75%;
+    --sidebar-border: 42 30% 80%;
     --sidebar-ring: 27 81% 53%;
   }
 
   .dark {
-    --background: 0 0% 7%; /* #121212 */
-    --foreground: 0 0% 98%; /* #fafafa */
+    --background: 0 0% 3%; /* #080808 - slightly off-black */
+    --foreground: 0 0% 95%; /* off-white */
 
-    --card: 0 0% 10%; /* #1a1a1a */
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 95%;
 
     --primary: 39 92% 51%;  /* #f59e0b - brand-gold */
     --primary-foreground: 0 0% 7%; /* Dark text for on-gold buttons */
@@ -67,7 +66,7 @@
     --secondary: 23 93% 50%; /* #ea580c - brand-orange */
     --secondary-foreground: 0 0% 98%;
     
-    --muted: 0 0% 15%; /* #262626 */
+    --muted: 0 0% 10%; /* #1a1a1a */
     --muted-foreground: 0 0% 63%; /* #a1a1aa */
     
     --accent: 39 92% 51%; /* same as primary */
@@ -81,13 +80,13 @@
     --ring: 39 92% 51%;
     
     /* Dark Sidebar colors */
-    --sidebar-background: 0 0% 10%; 
+    --sidebar-background: 0 0% 7%; 
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 39 92% 51%;
     --sidebar-primary-foreground: 0 0% 7%;
-    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent: 0 0% 13%;
     --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 0 0% 18%;
+    --sidebar-border: 0 0% 15%;
     --sidebar-ring: 39 92% 51%;
   }
 }
@@ -97,33 +96,9 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground bg-background;
-    transition: background-color 0.3s ease;
-  }
-
-  .text-gradient-gold {
-      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #EA580C 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-  }
-
-  .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-  }
-  .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-      display: none;
-  }
-  .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    @apply bg-dark-900 text-white antialiased selection:bg-brand-orange selection:text-white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
   }
 }
 
@@ -144,6 +119,7 @@
         background: #F59E0B; 
     }
     
+    /* Phone Mockup and animations */
     .phone-mockup {
         box-shadow: 0 0 0 2px #333, 0 0 0 6px #1a1a1a, 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     }
@@ -167,5 +143,29 @@
     .snap-center {
         scroll-snap-align: center;
     }
+    
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 }

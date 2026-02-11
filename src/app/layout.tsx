@@ -23,9 +23,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning className="dark">
       <head />
-      <body className={cn("font-body antialiased", jakarta.variable)} suppressHydrationWarning>
+      <body className={cn("font-sans antialiased", jakarta.variable)} suppressHydrationWarning>
         <FirebaseClientProvider>
           {children}
           <Toaster />

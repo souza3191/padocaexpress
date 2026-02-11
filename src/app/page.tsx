@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -76,6 +77,55 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Effect for FAQ
+    useEffect(() => {
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const button = item.querySelector('button');
+            if (!button) return;
+
+            const content = item.querySelector('.faq-content') as HTMLElement;
+            const icon = item.querySelector('.icon-plus');
+
+            const handleClick = () => {
+                const isOpen = content.style.maxHeight;
+
+                // Close all others
+                faqItems.forEach(otherItem => {
+                    if (otherItem === item) return;
+                    const otherContent = otherItem.querySelector('.faq-content') as HTMLElement;
+                    const otherIcon = otherItem.querySelector('.icon-plus');
+                    if (otherContent) otherContent.style.maxHeight = '';
+                    if (otherIcon) {
+                        otherIcon.style.transform = 'rotate(0deg)';
+                        otherIcon.textContent = '+';
+                    }
+                });
+
+                if (isOpen) {
+                    content.style.maxHeight = '';
+                    if (icon) {
+                       icon.style.transform = 'rotate(0deg)';
+                       icon.textContent = '+';
+                    }
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    if (icon) {
+                        icon.style.transform = 'rotate(45deg)';
+                        icon.textContent = '+';
+                    }
+                }
+            };
+            button.addEventListener('click', handleClick);
+
+            return () => {
+                button.removeEventListener('click', handleClick)
+            }
+        });
+    }, []);
+
+
   const features = [
     {
       icon: (
@@ -150,7 +200,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="relative w-10 h-10 overflow-hidden rounded-lg bg-dark-700 border border-white/10 p-1.5 group-hover:border-brand-gold/50 transition-colors">
-              <Image src="https://z-cdn-media.chatglm.cn/files/d84b785a-2acf-4a80-a77c-18f1f350273c.png?auth_key=1870835467-6a7d3a41a24e4a278aec500dbebe4c2b-0-1f486fef679d56b9d764470eebb151fe" alt="Padoca Express" width={40} height={40} className="w-full h-full object-cover"/>
+              <Image src="https://z-cdn-media.chatglm.cn/files/d84b785a-2acf-4a80-a77c-18f1f350273c.png" alt="Padoca Express" width={40} height={40} className="w-full h-full object-cover"/>
             </div>
             <span className="text-xl font-bold tracking-tight text-white group-hover:text-brand-gold transition-colors">Padoca<span className="font-light text-gray-400">Express</span></span>
           </Link>
@@ -189,7 +239,7 @@ export default function Home() {
                         Transforme o caos do atendimento em uma máquina de vendas organizada. Gestão de pedidos, estoque e clientes em um único aplicativo.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                        <Link href="#cta" className="h-14 px-8 flex items-center justify-center text-base font-bold text-dark-900 bg-gradient-to-r from-brand-gold to-brand-orange rounded-xl shadow-lg shadow-brand-orange/20 hover:shadow-brand-orange/40 hover:-translate-y-1 transition-all duration-300">
+                        <Link href="/cadastro-padaria" className="h-14 px-8 flex items-center justify-center text-base font-bold text-dark-900 bg-gradient-to-r from-brand-gold to-brand-orange rounded-xl shadow-lg shadow-brand-orange/20 hover:shadow-brand-orange/40 hover:-translate-y-1 transition-all duration-300">
                             Começar Teste Grátis
                         </Link>
                         <button className="h-14 px-8 flex items-center justify-center text-base font-bold text-white border border-white/10 bg-dark-700/50 rounded-xl hover:bg-dark-700 hover:border-brand-gold/30 transition-all duration-300 group">
@@ -360,7 +410,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <Image src="https://z-cdn-media.chatglm.cn/files/d84b785a-2acf-4a80-a77c-18f1f350273c.png?auth_key=1870835467-6a7d3a41a24e4a278aec500dbebe4c2b-0-1f486fef679d56b9d764470eebb151fe" alt="Padoca Express" width={32} height={32} className="h-8 w-8 rounded-md bg-white/10 p-1" />
+                <Image src="https://z-cdn-media.chatglm.cn/files/d84b785a-2acf-4a80-a77c-18f1f350273c.png" alt="Padoca Express" width={32} height={32} className="h-8 w-8 rounded-md bg-white/10 p-1" />
                 <span className="text-xl font-bold text-white">Padoca Express</span>
               </div>
               <p className="text-gray-500 text-sm leading-relaxed">Modernizando o setor de panificação, um pãozinho de cada vez.</p>

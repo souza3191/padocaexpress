@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
         body: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
         headline: ['var(--font-plus-jakarta-sans)', 'sans-serif'],
-        code: ['monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -66,9 +66,9 @@ export default {
           ring: 'hsl(var(--sidebar-ring))',
         },
         dark: {
-          900: '#121212',
-          800: '#1A1A1A',
-          700: '#222222',
+          900: '#050505',
+          800: '#0A0A0A',
+          700: '#121212',
         },
         brand: {
           gold: '#F59E0B',

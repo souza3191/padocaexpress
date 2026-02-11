@@ -1,6 +1,6 @@
 # Padoca Express - Resumo Visual do Aplicativo
 
-Este documento fornece uma visão geral das principais telas e funcionalidades que construímos para o aplicativo Padoca Express.
+Este documento fornece uma visão geral das principais telas e funcionalidades que construiremos para o aplicativo Padoca Express.
 
 ---
 
